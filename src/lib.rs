@@ -508,8 +508,7 @@ pub const VER_TYPE_RUSTDESK_CLIENT: &str = "rustdesk-client";
 pub const VER_TYPE_RUSTDESK_SERVER: &str = "rustdesk-server";
 
 pub fn version_check_request(typ: String) -> (VersionCheckRequest, String) {
-    // Self-hosted build: no update checks or device fingerprint sent to rustdesk.com.
-    const URL: &str = "http://127.0.0.1:9/version/latest";
+    const URL: &str = "https://api.rustdesk.com/version/latest";
 
     use sysinfo::System;
     let system = System::new();
